@@ -1,5 +1,5 @@
 // [minimum percentage, grade, grade point]
-const SCALE = [[95,'A+',5], [90,'A',4], [80,'A-',3.5], [75,'B',3], [70,'C',2], [75,'D',1], [60,'F',0]];
+const SCALE = [[95,'A+',5], [90,'A',4], [80,'A-',3.5], [75,'B',3], [70,'C',2], [65,'D',1], [60,'F',0]];
 
 // A subject is failed if below its pass mark OR below 33%
 function gradeSubject(mark, subject) {
