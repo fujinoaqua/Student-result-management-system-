@@ -1,0 +1,59 @@
+:root { --bg:#f4f6fb; --card:#fff; --text:#1e2433; --muted:#667085; --line:#e3e7ef; --brand:#3447c9; --side:#141b3a; --head:#eef0fc; --red:#c8322b; --green:#16794c; }
+body.dark { --bg:#0f1322; --card:#181e33; --text:#e6e9f5; --muted:#9aa3bd; --line:#2b3350; --brand:#7d8cff; --side:#0a0d1a; --head:#222a47; --red:#ff8078; --green:#57d39a; color-scheme:dark; }
+* { box-sizing:border-box; }
+body { margin:0; display:flex; min-height:100vh; font:15px/1.55 "Segoe UI", system-ui, sans-serif; background:var(--bg); color:var(--text); }
+h1 { font-size:20px; margin:0 8px 20px; color:#fff; }
+h2 { font-size:26px; margin:0 0 18px; }
+h3 { font-size:17px; margin:26px 0 10px; }
+aside { width:230px; flex:none; background:var(--side); padding:24px 14px; }
+aside button { display:block; width:100%; text-align:left; margin-bottom:4px; background:none; border-color:transparent; color:#c3c9e4; }
+aside button:hover { background:#ffffff17; }
+nav button.active { background:#3447c9; color:#fff; font-weight:600; }
+#theme { margin-top:24px; border-color:#ffffff33; }
+.content { flex:1; min-width:0; padding:30px; }
+button, input, select { font:inherit; padding:9px 14px; border:1px solid var(--line); border-radius:8px; background:var(--card); color:var(--text); }
+button { cursor:pointer; }
+button:hover { border-color:var(--brand); }
+button.primary { background:#3447c9; border-color:#3447c9; color:#fff; font-weight:600; }
+button.danger { color:var(--red); }
+button:disabled { opacity:.5; cursor:default; }
+:focus-visible { outline:3px solid #f2a900; outline-offset:1px; }
+input.bad { border-color:var(--red); }
+label { display:flex; flex-direction:column; gap:4px; font-size:13px; color:var(--muted); }
+.bar { display:flex; flex-wrap:wrap; gap:12px; align-items:flex-end; margin-bottom:18px; padding:16px; background:var(--card); border:1px solid var(--line); border-radius:12px; }
+.scroll { overflow-x:auto; background:var(--card); border:1px solid var(--line); border-radius:12px; margin-bottom:18px; }
+table { width:100%; border-collapse:collapse; }
+th, td { padding:11px 14px; text-align:left; border-bottom:1px solid var(--line); }
+th { background:var(--head); font-size:13px; }
+tbody tr:hover { background:var(--head); }
+tbody tr:last-child td { border-bottom:0; }
+.fail { color:var(--red); font-weight:700; }
+.stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:14px; }
+.stats div { background:var(--card); border:1px solid var(--line); border-top:4px solid var(--brand); border-radius:12px; padding:16px; color:var(--muted); }
+.stats b { display:block; font-size:32px; color:var(--text); }
+.meter { display:grid; grid-template-columns:40px 1fr 40px; gap:10px; align-items:center; margin-bottom:8px; }
+.meter i { display:block; height:12px; border-radius:6px; background:var(--brand); }
+#msg:not(:empty) { position:sticky; top:10px; z-index:2; padding:12px 16px; margin-bottom:16px; background:var(--card); border:2px solid var(--green); border-radius:10px; }
+#msg.error:not(:empty) { border-color:var(--red); }
+.sheet { background:#fff; color:#111; max-width:794px; padding:32px; margin-bottom:24px; border:3px double #3447c9; }
+.sheet .scroll, .sheet th, .sheet tbody tr:hover { background:#fff; color:#111; }
+.sheet th, .sheet td { border:1px solid #bbb; }
+.sheet h2, .sheet .center { text-align:center; margin-bottom:6px; }
+.sign { display:flex; justify-content:space-between; margin-top:70px; }
+.sign span { border-top:1px solid #000; padding:4px 20px; }
+@media (max-width:760px) {
+  body { display:block; }
+  aside { width:auto; padding:14px; }
+  nav { display:flex; flex-wrap:wrap; }
+  aside button { width:auto; }
+  .content { padding:14px; }
+}
+@media print {
+  @page { size:A4; margin:12mm; }
+  body, body.dark { display:block; background:#fff; color:#000; --card:#fff; --text:#000; --head:#eee; --line:#999; }
+  aside, .noprint, .bar, #msg { display:none !important; }
+  .content { padding:0; }
+  .scroll { overflow:visible; }
+  .sheet { margin:0; break-after:page; }
+  .sheet:last-child { break-after:auto; }
+}

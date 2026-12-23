@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Student Result Management System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside>
+    <h1>Result Register</h1>
+    <nav>
+      <button data-page="dashboard">&#9632; Dashboard</button>
+      <button data-page="students">&#9786; Students</button>
+      <button data-page="subjects">&#9776; Subjects</button>
+      <button data-page="exams">&#9998; Exams</button>
+      <button data-page="marks">&#9998; Marks entry</button>
+      <button data-page="results">&#9733; Results</button>
+      <button data-page="marksheet">&#9113; Marksheets</button>
+      <button data-page="backup">&#8681; Backup</button>
+    </nav>
+    <button id="theme">&#9681; Dark / Light</button>
+  </aside>
+  <div class="content">
+    <div id="msg" role="status" aria-live="polite"></div>
+    <main id="main"></main>
+  </div>
+  <!-- Order matters: plain scripts, no modules -->
+  <script src="storage.js"></script>
+  <script src="grading.js"></script>
+  <script src="ui.js"></script>
+  <script src="advanced.js"></script>
+</body>
+</html>
